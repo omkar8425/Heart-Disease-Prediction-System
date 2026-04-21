@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Patient History - HeartWise</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <main class="page-shell">
+        <header class="site-header">
+            <a class="brand" href="/" aria-label="HeartWise home">
+                <span class="brand-mark">HW</span>
+                <span>
+                    <strong>HeartWise</strong>
+                    <small>Prediction System</small>
+                </span>
+            </a>
+            <nav class="top-nav" aria-label="Main navigation">
+                <a href="{{ url_for('home') }}">New Prediction</a>
+            </nav>
+        </header>
+
+        <section class="history-panel">
+            <div class="form-header">
+                <div>
+                    <p class="section-kicker">Saved Records</p>
+                    <h2>Patient History</h2>
+                </div>
+                <span class="pulse-mark" aria-hidden="true">HW</span>
+            </div>
+
+            {% if records %}
+            <div class="history-list">
+                {% for record in records %}
+                <article class="history-card {{ record.result_type }}">
+                    <div>
+                        <p class="history-name">{{ record.patient_name }}</p>
+                        <p class="history-date">{{ record.date }}</p>
+                    </div>
+                    <div>
+                        <p class="history-result">{{ record.message }}</p>
+                        <p class="history-detail">{{ record.detail }}</p>
+                    </div>
+                </article>
+                {% endfor %}
+            </div>
+            {% else %}
+            <div class="empty-history">
+                <p>No patient history saved yet.</p>
+                <a class="button-link" href="{{ url_for('home') }}">Create First Prediction</a>
+            </div>
+            {% endif %}
+        </section>
+    </main>
+</body>
+</html>

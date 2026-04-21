@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Heart Disease Prediction System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <main class="page-shell">
+        <header class="site-header">
+            <a class="brand" href="/" aria-label="HeartWise home">
+                <span class="brand-mark">HW</span>
+                <span>
+                    <strong>HeartWise</strong>
+                    <small>Prediction System</small>
+                </span>
+            </a>
+            <nav class="top-nav" aria-label="Main navigation">
+                <a href="{{ url_for('history') }}">History</a>
+            </nav>
+        </header>
+
+        <section class="intro">
+            <p class="eyebrow">Health Risk Check</p>
+            <h1>Heart Disease Prediction System</h1>
+            <p class="intro-text">Enter the clinical values below to estimate whether heart disease risk is likely.</p>
+            <div class="quick-notes" aria-label="Prediction details">
+                <span>13 clinical inputs</span>
+                <span>Scaled preprocessing</span>
+                <span>Probability score</span>
+            </div>
+        </section>
+
+        <section class="prediction-panel" aria-label="Prediction form">
+            <form id="predictionForm" action="{{ url_for('predict') }}" method="post">
+                <div class="form-header">
+                    <div>
+                        <p class="section-kicker">Patient Values</p>
+                        <h2>Risk Calculator</h2>
+                    </div>
+                    <span class="pulse-mark" aria-hidden="true">HW</span>
+                </div>
+
+                {% if error_message %}
+                <div class="form-alert">{{ error_message }}</div>
+                {% endif %}
+
+                <div class="form-grid">
+                    <label class="full-field">
+                        Patient Name
+                        <input type="text" name="patient_name" minlength="2" maxlength="80" required placeholder="Enter patient name">
+                    </label>
+
+                    <label>
+                        Age
+                        <input type="number" name="age" min="18" max="100" required placeholder="52">
+                    </label>
+
+                    <label>
+                        Sex
+                        <select name="sex" required>
+                            <option value="">Select</option>
+                            <option value="1">Male</option>
+                            <option value="0">Female</option>
+                        </select>
+                    </label>
+
+                    <label>
+                        Chest Pain Type
+                        <select name="cp" required>
+                            <option value="">Select</option>
+                            <option value="0">Typical Angina</option>
+                            <option value="1">Atypical Angina</option>
+                            <option value="2">Non-anginal Pain</option>
+                            <option value="3">Asymptomatic</option>
+                        </select>
+                    </label>
+
+                    <label>
+                        Resting Blood Pressure
+                        <input type="number" name="trestbps" min="80" max="220" required placeholder="130">
+                    </label>
+
+                    <label>
+                        Cholesterol
+                        <input type="number" name="chol" min="100" max="700" required placeholder="245">
+                    </label>
+
+                    <label>
+                        Fasting Blood Sugar
+                        <select name="fbs" required>
+                            <option value="">Select</option>
+                            <option value="1">Above 120 mg/dl</option>
+                            <option value="0">120 mg/dl or below</option>
+                        </select>
+                    </label>
+
+                    <label>
+                        Resting ECG
+                        <select name="restecg" required>
+                            <option value="">Select</option>
+                            <option value="0">Normal</option>
+                            <option value="1">ST-T abnormality</option>
+                            <option value="2">Left ventricular hypertrophy</option>
+                        </select>
+                    </label>
+
+                    <label>
+                        Max Heart Rate
+                        <input type="number" name="thalach" min="60" max="230" required placeholder="150">
+                    </label>
+
+                    <label>
+                        Exercise Induced Angina
+                        <select name="exang" required>
+                            <option value="">Select</option>
+                            <option value="1">Yes</option>
+                            <option value="0">No</option>
+                        </select>
+                    </label>
+
+                    <label>
+                        Oldpeak
+                        <input type="number" name="oldpeak" min="0" max="7" step="0.1" required placeholder="1.4">
+                    </label>
+
+                    <label>
+                        Slope
+                        <select name="slope" required>
+                            <option value="">Select</option>
+                            <option value="0">Upsloping</option>
+                            <option value="1">Flat</option>
+                            <option value="2">Downsloping</option>
+                        </select>
+                    </label>
+
+                    <label>
+                        Number of Vessels
+                        <select name="ca" required>
+                            <option value="">Select</option>
+                            <option value="0">0</option>
+                            <option value="1">1</option>
+                            <option value="2">2</option>
+                            <option value="3">3</option>
+                            <option value="4">4</option>
+                        </select>
+                    </label>
+
+                    <label>
+                        Thalassemia
+                        <select name="thal" required>
+                            <option value="">Select</option>
+                            <option value="0">None</option>
+                            <option value="1">Normal</option>
+                            <option value="2">Fixed Defect</option>
+                            <option value="3">Reversible Defect</option>
+                        </select>
+                    </label>
+                </div>
+
+                <button type="submit" id="submitButton">Predict Result</button>
+            </form>
+        </section>
+    </main>
+</body>
+</html>

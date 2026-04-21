@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prediction Result - HeartWise</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <main class="page-shell result-page">
+        <header class="site-header">
+            <a class="brand" href="/" aria-label="HeartWise home">
+                <span class="brand-mark">HW</span>
+                <span>
+                    <strong>HeartWise</strong>
+                    <small>Prediction System</small>
+                </span>
+            </a>
+            <nav class="top-nav" aria-label="Main navigation">
+                <a href="{{ url_for('history') }}">History</a>
+            </nav>
+        </header>
+
+        <section class="result-hero">
+            <div class="result-card {{ result_type }}">
+                <div class="result-icon large" aria-hidden="true">ECG</div>
+                <p class="result-label">Prediction Result</p>
+                <p class="patient-result">Patient: {{ patient_name }}</p>
+                <h1>{{ message }}</h1>
+                <p class="result-detail">{{ detail }}</p>
+
+                <div class="meter" aria-label="Probability">
+                    <span style="width: {{ percent }}%"></span>
+                </div>
+                <p class="result-help">Probability score: {{ percent }}%</p>
+
+                <a class="button-link" href="{{ url_for('home') }}">Check Another Patient</a>
+                <a class="button-link secondary" href="{{ url_for('history') }}">View History</a>
+            </div>
+        </section>
+    </main>
+</body>
+</html>
